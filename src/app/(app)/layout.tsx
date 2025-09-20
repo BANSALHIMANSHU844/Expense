@@ -78,14 +78,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter className="border-t border-primary/20 bg-primary/80 text-primary-foreground backdrop-blur-sm">
+        <SidebarFooter className="border-t border-border/20 bg-background/50 text-foreground backdrop-blur-sm">
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/settings" passHref>
                 <SidebarMenuButton
                   isActive={pathname === '/settings'}
                   tooltip="Settings"
-                  className="hover:bg-primary/80 data-[active=true]:bg-primary/90"
+                  className="hover:bg-accent/80 data-[active=true]:bg-accent/90"
                 >
                   <Settings />
                   <span className="group-data-[collapsible=icon]:hidden">Settings</span>
@@ -96,9 +96,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-primary/20 bg-primary/80 px-4 text-primary-foreground shadow-sm backdrop-blur-sm md:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-border/20 bg-background/50 px-4 text-foreground shadow-sm backdrop-blur-sm md:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden hover:bg-primary/80" />
+            <SidebarTrigger className="md:hidden hover:bg-accent/80" />
             <h1 className="font-headline text-2xl font-semibold">
               {currentPage}
             </h1>
