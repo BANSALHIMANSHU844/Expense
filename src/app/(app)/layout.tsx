@@ -79,12 +79,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
              <SidebarMenuItem className="p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
                 <Image
-                  src="https://picsum.photos/seed/promo/200/100"
-                  alt="Upgrade"
+                  src="https://picsum.photos/seed/wallet/200/100"
+                  alt="Wallet Management"
                   width={200}
                   height={100}
                   className="rounded-lg w-full group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10 object-cover"
-                  data-ai-hint="finance abstract"
+                  data-ai-hint="wallet management"
                 />
             </SidebarMenuItem>
           </SidebarMenu>
