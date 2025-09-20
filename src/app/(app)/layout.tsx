@@ -78,7 +78,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter className="bg-primary text-primary-foreground">
+        <SidebarFooter className="border-t border-primary/20 bg-primary/80 text-primary-foreground backdrop-blur-sm">
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/settings" passHref>
@@ -96,7 +96,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-primary px-4 text-primary-foreground shadow-sm md:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-primary/20 bg-primary/80 px-4 text-primary-foreground shadow-sm backdrop-blur-sm md:px-6">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden hover:bg-primary/80" />
             <h1 className="font-headline text-2xl font-semibold">
