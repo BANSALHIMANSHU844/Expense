@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Expense Tracker',
+  title: 'WalletWise',
   description: 'A simple and private expense tracker.',
   manifest: "/manifest.json",
 };
