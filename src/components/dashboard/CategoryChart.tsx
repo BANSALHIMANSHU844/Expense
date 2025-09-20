@@ -18,17 +18,7 @@ interface CategoryChartProps {
   expenses: Expense[]
 }
 
-const COLORS = expenseCategories.map(c => {
-    const colorClass = c.color;
-    if (colorClass.includes('red')) return '#ef4444';
-    if (colorClass.includes('blue')) return '#3b82f6';
-    if (colorClass.includes('yellow')) return '#eab308';
-    if (colorClass.includes('green')) return '#22c55e';
-    if (colorClass.includes('purple')) return '#a855f7';
-    if (colorClass.includes('pink')) return '#ec4899';
-    if (colorClass.includes('indigo')) return '#6366f1';
-    return '#6b7280';
-});
+const COLORS = expenseCategories.map(c => c.colorHex);
 
 const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
@@ -101,9 +91,11 @@ export function CategoryChart({ expenses }: CategoryChartProps) {
               dataKey="value"
               nameKey="name"
             >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[expenseCategories.findIndex(c => c.label === entry.name) % COLORS.length]} />
-              ))}
+              {data.map((entry, index) => {
+                 const categoryDetails = expenseCategories.find(c => c.label === entry.name);
+                 const color = categoryDetails ? categoryDetails.colorHex : COLORS[index % COLORS.length];
+                return <Cell key={`cell-${index}`} fill={color} />
+              })}
             </Pie>
             <Legend iconSize={8} />
           </PieChart>

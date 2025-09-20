@@ -1,18 +1,18 @@
 import { CreditCard, Utensils, Home, ShoppingCart, Bus, Film, HeartPulse, Shirt, Briefcase, Gift, FileText, PiggyBank } from 'lucide-react';
 
 export const expenseCategories = [
-  { value: 'food', label: 'Food & Dining', icon: Utensils, color: 'bg-red-500' },
-  { value: 'shopping', label: 'Shopping', icon: ShoppingCart, color: 'bg-blue-500' },
-  { value: 'housing', label: 'Housing', icon: Home, color: 'bg-yellow-500' },
-  { value: 'transport', label: 'Transportation', icon: Bus, color: 'bg-green-500' },
-  { value: 'entertainment', label: 'Entertainment', icon: Film, color: 'bg-purple-500' },
-  { value: 'health', label: 'Health', icon: HeartPulse, color: 'bg-pink-500' },
-  { value: 'apparel', label: 'Apparel', icon: Shirt, color: 'bg-indigo-500' },
-  { value: 'work', label: 'Work', icon: Briefcase, color: 'bg-gray-500' },
-  { value: 'gifts', label: 'Gifts', icon: Gift, color: 'bg-rose-500' },
-  { value: 'bills', label: 'Bills & Utilities', icon: FileText, color: 'bg-cyan-500' },
-  { value: 'investments', label: 'Investments', icon: PiggyBank, color: 'bg-emerald-500' },
-  { value: 'other', label: 'Other', icon: CreditCard, color: 'bg-slate-400' },
+  { value: 'food', label: 'Food & Dining', icon: Utensils, color: 'bg-[#FD6A6A]', colorHex: '#FD6A6A' },
+  { value: 'shopping', label: 'Shopping', icon: ShoppingCart, color: 'bg-[#6A82FD]', colorHex: '#6A82FD' },
+  { value: 'housing', label: 'Housing', icon: Home, color: 'bg-[#FDD86A]', colorHex: '#FDD86A' },
+  { value: 'transport', label: 'Transportation', icon: Bus, color: 'bg-[#6AFDA2]', colorHex: '#6AFDA2' },
+  { value: 'entertainment', label: 'Entertainment', icon: Film, color: 'bg-[#C56AFD]', colorHex: '#C56AFD' },
+  { value: 'health', label: 'Health', icon: HeartPulse, color: 'bg-[#FD6AC5]', colorHex: '#FD6AC5' },
+  { value: 'apparel', label: 'Apparel', icon: Shirt, color: 'bg-[#6ACAFD]', colorHex: '#6ACAFD' },
+  { value: 'work', label: 'Work', icon: Briefcase, color: 'bg-[#BDBDBD]', colorHex: '#BDBDBD' },
+  { value: 'gifts', label: 'Gifts', icon: Gift, color: 'bg-[#FD9F6A]', colorHex: '#FD9F6A' },
+  { value: 'bills', label: 'Bills & Utilities', icon: FileText, color: 'bg-[#6AFDD8]', colorHex: '#6AFDD8' },
+  { value: 'investments', label: 'Investments', icon: PiggyBank, color: 'bg-[#9FFD6A]', colorHex: '#9FFD6A' },
+  { value: 'other', label: 'Other', icon: CreditCard, color: 'bg-[#A9A9A9]', colorHex: '#A9A9A9' },
 ] as const;
 
 export type ExpenseCategory = typeof expenseCategories[number]['value'];
