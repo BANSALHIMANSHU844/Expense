@@ -21,9 +21,14 @@ export async function smartParseExpense(text: string): Promise<SmartParseResult>
       });
 
       if (categorySuggestion.confidence > 0.4) {
-         const lowerCaseCategory = categorySuggestion.category.toLowerCase();
-         // A simple mapping from AI output to our categories.
-         const foundCategory = expenseCategories.find(c => lowerCaseCategory.includes(c.value))
+         const lowerCaseSuggestion = categorySuggestion.category.toLowerCase();
+         // A more flexible mapping from AI output to our categories.
+         // Check if suggestion includes our category value (e.g., "food") 
+         // OR if suggestion is included in our category label (e.g., "Food & Dining")
+         const foundCategory = expenseCategories.find(c => 
+            lowerCaseSuggestion.includes(c.value) || 
+            c.label.toLowerCase().includes(lowerCaseSuggestion)
+         );
          if (foundCategory) {
             return { ...parsedData, suggestedCategory: foundCategory.value };
          }
