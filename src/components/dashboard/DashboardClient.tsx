@@ -2,26 +2,14 @@
 
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
-import { SmartAddCard } from './SmartAddCard';
 import { DashboardStats } from './DashboardStats';
 import { RecentExpenses } from './RecentExpenses';
 import { CategoryChart } from './CategoryChart';
 import { subMonths, startOfMonth, endOfMonth } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AddExpenseSheet } from '../AddExpenseSheet';
-import { useState } from 'react';
-import { AddExpenseFormValues } from '../AddExpenseSheet';
 
 export function DashboardClient() {
-  const [isSheetOpen, setSheetOpen] = useState(false);
-  const [defaultValues, setDefaultValues] = useState<Partial<AddExpenseFormValues> | undefined>();
-
-  const handleSmartAdd = (values: Partial<AddExpenseFormValues>) => {
-    setDefaultValues(values);
-    setSheetOpen(true);
-  }
-
   const now = new Date();
   const startOfCurrentMonth = startOfMonth(now);
   const startOfLastMonth = startOfMonth(subMonths(now, 1));
@@ -34,19 +22,14 @@ export function DashboardClient() {
   if (!expenses) {
     return (
       <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Skeleton className="h-32 rounded-lg" />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Skeleton className="h-32 rounded-lg" />
             <Skeleton className="h-32 rounded-lg" />
             <Skeleton className="h-32 rounded-lg" />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <Skeleton className="h-80 rounded-lg"/>
-          </div>
-          <div className="lg:col-span-2">
-            <Skeleton className="h-80 rounded-lg"/>
-          </div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+           <Skeleton className="h-80 rounded-lg"/>
+           <Skeleton className="h-80 rounded-lg"/>
         </div>
         <div>
           <Skeleton className="h-96 rounded-lg"/>
@@ -61,18 +44,17 @@ export function DashboardClient() {
   return (
     <div className="space-y-6">
       <DashboardStats currentMonthExpenses={currentMonthExpenses} lastMonthExpenses={lastMonthExpenses} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <SmartAddCard onSmartAdd={handleSmartAdd} />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="lg:col-span-1">
+           <RecentExpenses expenses={currentMonthExpenses.slice(0, 5)} />
         </div>
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-1">
           <CategoryChart expenses={currentMonthExpenses} />
         </div>
       </div>
       
-      <RecentExpenses expenses={currentMonthExpenses} />
+      <RecentExpenses expenses={currentMonthExpenses} title="All Recent Expenses" description="All your transactions this month."/>
 
-      <AddExpenseSheet isOpen={isSheetOpen} onOpenChange={setSheetOpen} defaultValues={defaultValues} />
     </div>
   );
 }

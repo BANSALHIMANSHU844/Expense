@@ -25,23 +25,27 @@ import { Button } from '../ui/button';
 
 interface RecentExpensesProps {
   expenses: Expense[];
+  title?: string;
+  description?: string;
+  hideViewAll?: boolean;
 }
 
-export function RecentExpenses({ expenses }: RecentExpensesProps) {
-  const recentExpenses = expenses.slice(0, 5);
+export function RecentExpenses({ expenses, title = "Recent Expenses", description = "Your last 5 transactions this month.", hideViewAll = false }: RecentExpensesProps) {
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-            <CardTitle>Recent Expenses</CardTitle>
+            <CardTitle>{title}</CardTitle>
             <CardDescription>
-            Your last 5 transactions this month.
+            {description}
             </CardDescription>
         </div>
-        <Link href="/expenses" passHref>
-          <Button variant="outline" size="sm">View All</Button>
-        </Link>
+        {!hideViewAll && (
+            <Link href="/expenses" passHref>
+              <Button variant="outline" size="sm">View All</Button>
+            </Link>
+        )}
       </CardHeader>
       <CardContent>
         <Table>
@@ -54,8 +58,8 @@ export function RecentExpenses({ expenses }: RecentExpensesProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recentExpenses.length > 0 ? (
-              recentExpenses.map((expense) => {
+            {expenses.length > 0 ? (
+              expenses.map((expense) => {
                 const category = categoryMap.get(expense.category);
                 return (
                   <TableRow key={expense.id}>
