@@ -27,6 +27,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { AddExpenseSheet } from '@/components/AddExpenseSheet';
 import { Separator } from '@/components/ui/separator';
+import Image from 'next/image';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -76,6 +77,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </Link>
               </SidebarMenuItem>
             ))}
+             <SidebarMenuItem className="p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
+                <Image
+                  src="https://picsum.photos/seed/promo/200/100"
+                  alt="Upgrade"
+                  width={200}
+                  height={100}
+                  className="rounded-lg w-full group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10 object-cover"
+                  data-ai-hint="finance abstract"
+                />
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className="border-t border-border/20 text-foreground">
@@ -96,10 +107,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-border/20 bg-background/95 px-4 text-foreground shadow-sm backdrop-blur-sm md:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-primary/20 bg-primary/10 px-4 text-primary backdrop-blur-sm md:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden hover:bg-accent/80" />
-            <h1 className="font-headline text-2xl font-semibold">
+            <SidebarTrigger className="md:hidden hover:bg-primary/20" />
+            <h1 className="font-headline text-2xl font-semibold text-primary">
               {currentPage}
             </h1>
           </div>
