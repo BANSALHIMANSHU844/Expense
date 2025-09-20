@@ -96,7 +96,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-gradient-to-r from-primary to-accent px-4 text-primary-foreground backdrop-blur-sm md:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-gradient-to-r from-primary to-accent px-4 text-primary-foreground shadow-md backdrop-blur-sm md:px-6">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden hover:bg-background/20" />
             <h1 className="font-headline text-2xl font-semibold">
