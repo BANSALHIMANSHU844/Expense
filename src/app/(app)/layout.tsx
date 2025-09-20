@@ -27,7 +27,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { AddExpenseSheet } from '@/components/AddExpenseSheet';
 import { Separator } from '@/components/ui/separator';
-import Image from 'next/image';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -78,14 +77,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </SidebarMenuItem>
             ))}
              <SidebarMenuItem className="p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-                <Image
-                  src="https://picsum.photos/seed/bill-tracker/200/100"
-                  alt="Expense Bill Tracker"
-                  width={200}
-                  height={100}
-                  className="rounded-lg w-full group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10 object-cover"
-                  data-ai-hint="expense bill"
-                />
+                <div className="w-full group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10 p-2 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full text-primary"><path d="M16.5 8a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/><path d="M12 12.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/><path d="m18.5 12.5 2.5 2.5"/><path d="M18.5 8 21 5.5"/></svg>
+                </div>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
