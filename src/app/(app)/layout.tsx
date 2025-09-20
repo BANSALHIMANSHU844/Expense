@@ -102,13 +102,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               {currentPage}
             </h1>
           </div>
-          <Button onClick={() => setSheetOpen(true)} size="sm" className="hidden sm:inline-flex">
-            <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
-          </Button>
-           <Button onClick={() => setSheetOpen(true)} size="icon" className="sm:hidden">
-            <PlusCircle className="h-4 w-4" />
-            <span className="sr-only">Add Expense</span>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button onClick={() => setSheetOpen(true)} size="sm" className="hidden sm:inline-flex">
+              <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
+            </Button>
+            <Button onClick={() => setSheetOpen(true)} size="icon" className="sm:hidden">
+              <PlusCircle className="h-4 w-4" />
+              <span className="sr-only">Add Expense</span>
+            </Button>
+          </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
       </SidebarInset>
