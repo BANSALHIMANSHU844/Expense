@@ -78,13 +78,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter>
+        <SidebarFooter className="bg-primary text-primary-foreground">
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/settings" passHref>
                 <SidebarMenuButton
                   isActive={pathname === '/settings'}
                   tooltip="Settings"
+                  className="hover:bg-primary/80 data-[active=true]:bg-primary/90"
                 >
                   <Settings />
                   <span className="group-data-[collapsible=icon]:hidden">Settings</span>
@@ -95,18 +96,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background px-4 shadow-sm md:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-primary px-4 text-primary-foreground shadow-sm md:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden" />
-            <h1 className="font-headline text-2xl font-semibold text-primary">
+            <SidebarTrigger className="md:hidden hover:bg-primary/80" />
+            <h1 className="font-headline text-2xl font-semibold">
               {currentPage}
             </h1>
           </div>
           <div className="flex items-center gap-2">
-            <Button onClick={() => setSheetOpen(true)} size="sm" className="hidden sm:inline-flex">
+            <Button onClick={() => setSheetOpen(true)} size="sm" className="hidden sm:inline-flex" variant="secondary">
               <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
             </Button>
-            <Button onClick={() => setSheetOpen(true)} size="icon" className="sm:hidden">
+            <Button onClick={() => setSheetOpen(true)} size="icon" className="sm:hidden" variant="secondary">
               <PlusCircle className="h-4 w-4" />
               <span className="sr-only">Add Expense</span>
             </Button>
