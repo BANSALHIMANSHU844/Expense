@@ -1,0 +1,118 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  LayoutDashboard,
+  Wallet,
+  Target,
+  BarChartBig,
+  Settings,
+  PlusCircle,
+} from 'lucide-react';
+
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarInset,
+  SidebarTrigger,
+} from '@/components/ui/sidebar';
+import { Button } from '@/components/ui/button';
+import { AddExpenseSheet } from '@/components/AddExpenseSheet';
+import { Separator } from '@/components/ui/separator';
+
+const navItems = [
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/expenses', label: 'Expenses', icon: Wallet },
+  { href: '/budgets', label: 'Budgets', icon: Target },
+  { href: '/reports', label: 'Reports', icon: BarChartBig },
+];
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [isSheetOpen, setSheetOpen] = React.useState(false);
+
+  const currentPage = navItems.find(item => pathname.startsWith(item.href))?.label || 'Settings';
+
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2 p-2 font-headline text-lg font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+            <span className="group-data-[collapsible=icon]:hidden">InstaBill</span>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <Button
+                variant="default"
+                className="w-full justify-start"
+                onClick={() => setSheetOpen(true)}
+              >
+                <PlusCircle />
+                <span className="group-data-[collapsible=icon]:hidden">New Expense</span>
+              </Button>
+            </SidebarMenuItem>
+            <Separator className="my-2" />
+            {navItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href} passHref>
+                  <SidebarMenuButton
+                    isActive={pathname.startsWith(item.href)}
+                    tooltip={item.label}
+                  >
+                    <item.icon />
+                    <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <Link href="/settings" passHref>
+                <SidebarMenuButton
+                  isActive={pathname === '/settings'}
+                  tooltip="Settings"
+                >
+                  <Settings />
+                  <span className="group-data-[collapsible=icon]:hidden">Settings</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger className="md:hidden" />
+            <h1 className="font-headline text-xl font-semibold">
+              {currentPage}
+            </h1>
+          </div>
+          <Button onClick={() => setSheetOpen(true)} size="sm" className="hidden sm:inline-flex">
+            <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
+          </Button>
+           <Button onClick={() => setSheetOpen(true)} size="icon" className="sm:hidden">
+            <PlusCircle className="h-4 w-4" />
+            <span className="sr-only">Add Expense</span>
+          </Button>
+        </header>
+        <main className="flex-1 p-4 md:p-6">{children}</main>
+      </SidebarInset>
+      <AddExpenseSheet isOpen={isSheetOpen} onOpenChange={setSheetOpen} />
+    </SidebarProvider>
+  );
+}

@@ -1,0 +1,16 @@
+{
+  "name": "InstaBill",
+  "short_name": "InstaBill",
+  "description": "Privacy-first, local-first expense manager.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0F4FF",
+  "theme_color": "#478BFF",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
