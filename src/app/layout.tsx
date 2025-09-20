@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'InstaBill',
-  description: 'Privacy-first, local-first expense manager.',
+  title: 'Expense Tracker',
+  description: 'A simple and private expense tracker.',
   manifest: "/manifest.json",
 };
 

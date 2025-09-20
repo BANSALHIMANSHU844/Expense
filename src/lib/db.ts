@@ -22,12 +22,12 @@ export interface Budget {
   limitAmount: number;
 }
 
-export class InstaBillDB extends Dexie {
+export class ExpenseTrackerDB extends Dexie {
   expenses!: Table<Expense, number>;
   budgets!: Table<Budget, number>;
 
   constructor() {
-    super('InstaBillDB');
+    super('ExpenseTrackerDB');
     this.version(1).stores({
       expenses: '++id, createdAt, txnDate, category, merchant, mode',
       budgets: '++id, &[monthKey+category]',
@@ -35,4 +35,4 @@ export class InstaBillDB extends Dexie {
   }
 }
 
-export const db = new InstaBillDB();
+export const db = new ExpenseTrackerDB();
